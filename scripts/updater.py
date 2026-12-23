@@ -2,7 +2,7 @@
 """
 英雄数据维护工具（纯官方数据源，无爬虫）
 
-海克斯图鉴功能已移除，本工具仅保留英雄数据同步：
+本工具仅做英雄数据同步：
   1. sync_official_data()   从 Data Dragon 同步 champions.json（中英映射）
   2. update_pinyin_file()   由 champions.json 生成 pinyin_map.json（拼音首字母检索）
   3. download_from_github() 网络不通时，从 GitHub 仓库兜底下载上述两个数据文件
