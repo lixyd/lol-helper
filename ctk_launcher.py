@@ -91,9 +91,9 @@ def auto_visibility(phase, enabled=True, connected=True):
 
 class Design:
     # 背景层级
-    BG          = "#F5F5F7"     # Apple 经典浅灰底
+    BG          = "#FFF8F0"     # Apple 经典浅灰底
     BG_BAR      = "#FFFFFF"     # 顶栏 / 工具条
-    BG_CARD     = "#FFFFFF"
+    BG_CARD     = "#FFFCF7"
     BG_INPUT    = "#FFFFFF"
     BG_SEG      = "#F2F2F7"     # 分段控件槽
     BG_SEG_SEL  = "#FFFFFF"     # 分段控件选中块
@@ -107,10 +107,10 @@ class Design:
     TEXT_INV    = "#FFFFFF"
 
     # 强调 / 语义
-    ACCENT      = "#0071E3"     # Apple 蓝
-    ACCENT_HVR  = "#0077ED"
-    ACCENT_DOWN = "#0062C4"
-    ACCENT_DIM  = "#E8F2FE"     # 浅蓝底
+    ACCENT      = "#E67700"     # Apple 蓝
+    ACCENT_HVR  = "#F08C00"
+    ACCENT_DOWN = "#D9480F"
+    ACCENT_DIM  = "#FFF0DB"     # 浅蓝底
     ACCENT_TEXT = "#FFFFFF"
 
     SUCCESS     = "#248A3D"
@@ -121,11 +121,11 @@ class Design:
     ERROR_BG    = "#FFEBEA"
 
     # 线
-    BORDER      = "#E5E5EA"
+    BORDER      = "#F1E3D3"
     LINE        = "#D2D2D7"
 
     S_XXS = 2; S_XS = 4; S_SM = 8; S_MD = 12; S_LG = 16; S_XL = 20; S_XXL = 26
-    R_XS = 6; R_SM = 10; R_MD = 12; R_LG = 16; R_TILE = 16; R_PILL = 999
+    R_XS = 6; R_SM = 10; R_MD = 16; R_LG = 20; R_TILE = 16; R_PILL = 999
 
     F_FAMILY = "Microsoft YaHei UI"
     F_MONO   = "Cascadia Mono"
@@ -529,7 +529,7 @@ class CTkLauncherApp:
         self._build_ui()
         self._sync_autostart_state()
         self._render_bench(force=True)
-        self.root.after(80, self._poll_queues)
+        self.root.after(50, self._poll_queues)
         self.root.after(150, self._tick_tiles)
 
     def _sync_autostart_state(self):
@@ -776,7 +776,7 @@ class CTkLauncherApp:
         except queue.Empty:
             pass
         self._poll_tray()
-        self.root.after(80, self._poll_queues)
+        self.root.after(50, self._poll_queues)
 
     def _handle_event(self, evt):
         kind = evt.get("event")

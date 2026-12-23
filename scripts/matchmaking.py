@@ -32,7 +32,7 @@ from scripts.config import normalize_delay
 class MatchmakingService(threading.Thread):
     """后台轮询 LCU，执行自动接受 / 自动准备。"""
 
-    POLL_INTERVAL = 0.8
+    POLL_INTERVAL = 0.5
 
     def __init__(self, lcu, flags: Optional[dict] = None, on_event=None, on_countdown=None):
         super().__init__(daemon=True)

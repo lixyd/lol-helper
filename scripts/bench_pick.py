@@ -54,9 +54,9 @@ def extract_lock_seconds(entry: dict) -> Optional[float]:
 class BenchPickService(threading.Thread):
     """备战席监听 + 目标英雄提前抢换。随引擎启停，不主动轮询时零开销。"""
 
-    POLL_INTERVAL = 0.4     # 选人阶段 session 轮询间隔
-    GRAB_INTERVAL = 0.10    # 抢购窗口内的 swap 重试间隔
-    IDLE_TRY_INTERVAL = 0.6 # 读秒未知时的兜底尝试间隔
+    POLL_INTERVAL = 0.25     # 选人阶段 session 轮询间隔
+    GRAB_INTERVAL = 0.07    # 抢购窗口内的 swap 重试间隔
+    IDLE_TRY_INTERVAL = 0.4 # 读秒未知时的兜底尝试间隔
 
     def __init__(self, lcu, on_event=None, on_bench=None):
         super().__init__(daemon=True)

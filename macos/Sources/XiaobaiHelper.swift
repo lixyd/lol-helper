@@ -359,7 +359,7 @@ final class Engine: ObservableObject {
                     win.setFrameOrigin(target)
                 }
             }
-            try? await Task.sleep(nanoseconds: 700_000_000)
+            try? await Task.sleep(nanoseconds: 450_000_000)
         }
     }
 
@@ -740,9 +740,9 @@ final class Engine: ObservableObject {
 
 // MARK: - 界面（窗口锁定 300×430，按钮通栏）
 
-private let bg = Color(red: 0.961, green: 0.961, blue: 0.969)
+private let bg = Color(red: 1.0, green: 0.973, blue: 0.941)
 private let cardColor = Color.white
-private let accent = Color(red: 0, green: 0.443, blue: 0.890)
+private let accent = Color(red: 0.902, green: 0.467, blue: 0.0)
 private let sub = Color(red: 0.45, green: 0.45, blue: 0.47)
 private let ink = Color(red: 0.1, green: 0.1, blue: 0.12)
 
@@ -761,7 +761,7 @@ struct ContentView: View {
         }
         .padding(12)
         .frame(width: 300, height: 660)
-        .background(bg)
+        .background(LinearGradient(colors:[Color(red:1,green:0.96,blue:0.90),Color(red:0.98,green:0.93,blue:0.88)],startPoint:.topLeading,endPoint:.bottomTrailing))
         .preferredColorScheme(.light)
         .onAppear {
             // 启动即居中并置前，避免"点了没反应"
@@ -797,12 +797,13 @@ struct ContentView: View {
         Button(action: { engine.toggle() }) {
             Text(engine.running ? "■ 停止自动化" : "▶ 启动自动化")
                 .font(.system(size: 13, weight: .semibold))
-                .frame(maxWidth: .infinity, minHeight: 30)
+                .frame(maxWidth: .infinity, minHeight: 38)
         }
         .buttonStyle(.plain)
         .background(engine.running ? Color(red: 1.0, green: 0.24, blue: 0.24) : accent)
         .foregroundColor(.white)
-        .cornerRadius(8)
+        .cornerRadius(12)
+        .shadow(color: accent.opacity(0.35), radius: 6, y: 2)
     }
 
     // 一键启动游戏（次按钮，浅灰底）
@@ -885,8 +886,10 @@ struct ContentView: View {
         }
         .font(.system(size: 11))
         .padding(10)
-        .background(cardColor)
-        .cornerRadius(8)
+        .background(.ultraThinMaterial)
+        .cornerRadius(14)
+        .overlay(RoundedRectangle(cornerRadius:14).stroke(Color.white.opacity(0.65),lineWidth:1))
+        .shadow(color:Color.black.opacity(0.06),radius:8,y:3)
     }
 
     // 备战席头像墙：2 排 × 5 格，点头像设为抢购目标（蓝环）
@@ -913,8 +916,10 @@ struct ContentView: View {
             }
         }
         .padding(10)
-        .background(cardColor)
-        .cornerRadius(8)
+        .background(.ultraThinMaterial)
+        .cornerRadius(14)
+        .overlay(RoundedRectangle(cornerRadius:14).stroke(Color.white.opacity(0.65),lineWidth:1))
+        .shadow(color:Color.black.opacity(0.06),radius:8,y:3)
     }
 
     @ViewBuilder
@@ -979,8 +984,10 @@ struct ContentView: View {
             }
         }
         .padding(10)
-        .background(cardColor)
-        .cornerRadius(8)
+        .background(.ultraThinMaterial)
+        .cornerRadius(14)
+        .overlay(RoundedRectangle(cornerRadius:14).stroke(Color.white.opacity(0.65),lineWidth:1))
+        .shadow(color:Color.black.opacity(0.06),radius:8,y:3)
     }
 }
 
@@ -1024,7 +1031,7 @@ struct DonateSheet: View {
         }
         .padding(14)
         .frame(width: 300, height: 430)
-        .background(bg)
+        .background(LinearGradient(colors:[Color(red:1,green:0.96,blue:0.90),Color(red:0.98,green:0.93,blue:0.88)],startPoint:.topLeading,endPoint:.bottomTrailing))
         .preferredColorScheme(.light)
     }
 }
