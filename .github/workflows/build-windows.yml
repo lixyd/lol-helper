@@ -44,13 +44,13 @@ jobs:
           if (-not $buildDir) {
             throw "No dist/build_* directory found"
           }
-          $aramHelper = Join-Path $buildDir.FullName "MiaLOL"
-          if (-not (Test-Path $aramHelper)) {
+          $miaHelper = Join-Path $buildDir.FullName "MiaLOL"
+          if (-not (Test-Path $miaHelper)) {
             throw "MiaLOL folder not found under $($buildDir.FullName)"
           }
-          Write-Host "Zipping: $aramHelper"
+          Write-Host "Zipping: $miaHelper"
           if (Test-Path mia-lol-windows.zip) { Remove-Item mia-lol-windows.zip -Force }
-          Compress-Archive -Path $aramHelper -DestinationPath mia-lol-windows.zip
+          Compress-Archive -Path $miaHelper -DestinationPath mia-lol-windows.zip
           Get-Item mia-lol-windows.zip | Format-List FullName, Length, LastWriteTime
 
       - name: Build Inno Setup installer

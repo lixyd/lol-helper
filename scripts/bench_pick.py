@@ -1,7 +1,7 @@
 """
 备战席提前选取 (Bench Snipe)
 
-极地大乱斗 / 海克斯大乱斗选人阶段：备战席（bench / 备选池）英雄带解锁读秒，
+选人阶段：备战席（bench / 备选池）英雄带解锁读秒，
 读秒结束客户端才接受「换上」请求。本模块做两件事：
 
 1. 轮询 /lol-champ-select/v1/session，把备战席英雄（含解锁读秒）推给 UI；
@@ -217,7 +217,7 @@ class BenchPickService(threading.Thread):
             return
 
         if not self._available:
-            # 备战席刚开（大乱斗选人进入 BAN_PICK 才有 bench）→ 每局重新取可换列表
+            # 备战席刚开（选人进入 BAN_PICK 才有 bench）→ 每局重新取可换列表
             self._available = True
             self._swappable_ids = None
             self._load_swappable(force=True)

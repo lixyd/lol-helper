@@ -47,7 +47,7 @@ PINYIN_FILE      = os.path.join(DATA_DIR, "pinyin_map.json")
 # 扩展功能数据
 SETTINGS_FILE   = os.path.join(DATA_DIR, "settings.json")
 
-# 海克斯大乱斗等级检查点
+# 等级检查点
 HEX_LEVEL_CHECKPOINTS = (1, 7, 11, 15)
 
 # 自动接受可选延迟（秒）——按手绘稿固定 1 / 3 / 5

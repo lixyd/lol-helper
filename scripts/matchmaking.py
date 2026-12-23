@@ -13,7 +13,7 @@
    - POST /lol-lobby/v2/lobby/matchmaking/search
      （已在大厅且未在匹配时，尝试发起匹配 —— 「自动开始」）
    - POST /lol-champ-select/v1/session/my-selection/ready
-     （选人阶段声明准备，ARAM 等模式可用）
+     （选人阶段声明准备）
 
 不实现: 自定义房强制开始、英雄自动秒选/秒 ban（避免误操作）。
 

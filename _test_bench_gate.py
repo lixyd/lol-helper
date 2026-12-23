@@ -84,7 +84,7 @@ def part_a():
     check("无 session → _parse_bench 出 0 个英雄", svc0._parse_bench(None) == [],
           repr(svc0._parse_bench(None)))
 
-    # 2) 有 session 但备战席没开（大乱斗 ban 阶段，还没有 bench）
+    # 2) 有 session 但备战席没开（ban 阶段，还没有 bench）
     off = {"benchEnabled": False, "benchChampions": BENCH}
     check("benchEnabled=False → _parse_bench 出 0 个英雄",
           svc0._parse_bench(off) == [], repr(svc0._parse_bench(off)))

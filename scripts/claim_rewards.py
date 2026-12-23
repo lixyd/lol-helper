@@ -2,7 +2,7 @@
 自动领取奖励 (LCU only，无注入、无键鼠模拟)
 
 实现内容 (对标 LeagueAkari claim-tools，与 Mac 版 米娅lol v0.7.0 同源):
-1. 奖励 (lol-rewards)：海克斯宝箱 / 胶囊 / 神秘图标等
+1. 奖励 (lol-rewards)：宝箱 / 胶囊 / 神秘图标等
    - GET  /lol-rewards/v1/grants?status=PENDING_SELECTION
    - POST /lol-rewards/v1/grants/{grantId}/select
      body {"grantId", "rewardGroupId", "selections": [奖励id...]}

@@ -1,6 +1,6 @@
 # 米娅lol
 
-League of Legends ARAM assistant for Windows and macOS. Source for both is in this repo.
+League of Legends assistant: bench champion sniping, auto-accept, auto-claim rewards for Windows and macOS. Source for both is in this repo.
 
 It accepts the queue, starts matchmaking, reconnects, returns to the lobby, claims rewards, and swaps champions on the bench. It only calls the official local LCU API. It does not inject, read memory, simulate input, or use OCR.
 
@@ -10,7 +10,7 @@ Site: <https://cavemanai.cn/lol/>
 
 ## 中文
 
-英雄联盟极地大乱斗 / 海克斯大乱斗的本地助手。Windows 和 macOS 的源码都在这个仓库。
+英雄联盟本地助手：备战席抢英雄、自动接受匹配、自动领取奖励。Windows 和 macOS 的源码都在这个仓库。
 
 官网：<https://cavemanai.cn/lol/>
 

@@ -591,7 +591,7 @@ class CTkLauncherApp:
                      text_color=Design.ACCENT).pack(side=tk.LEFT)
         ctk.CTkLabel(left, text="", font=Design.font('bodyb'),
                      text_color=Design.TEXT).pack(side=tk.LEFT, padx=(6, 0), pady=(4, 0))
-        ctk.CTkLabel(left, text="· 极地大乱斗 / 海克斯大乱斗",
+        ctk.CTkLabel(left, text="· 备战席抢英雄 · 自动接受",
                      font=Design.font('small'),
                      text_color=Design.TEXT_MUTE).pack(side=tk.LEFT, padx=(8, 0),
                                                        pady=(4, 0))

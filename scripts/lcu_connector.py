@@ -401,7 +401,7 @@ class LCUConnector:
     def get_champ_select_champion(self):
         """
         选人阶段获取英雄 (ChampSelect)。
-        ARAM: 除 championId 外，还读 championPickIntent / selectedSkinId，
+        除 championId 外，还读 championPickIntent / selectedSkinId，
         并轮询 myTeam 本地玩家；championId 为 0 时回退 intent。
         """
         hero, _locked = self.get_champ_select_pick_state()
@@ -556,7 +556,7 @@ class LCUConnector:
         """备用数据源：当前召唤师「拥有 + 本周免费」的英雄 id 集合。
 
         pickable-champion-ids 拿不到时兜底（例如非选人阶段 / 接口异常）。
-        大乱斗规则：随机分配与备战席交换都只允许你拥有的英雄，周免算作拥有。
+        规则：随机分配与备战席交换都只允许你拥有的英雄，周免算作拥有。
         接口：/lol-champions/v1/inventories/{summonerId}/champions
         失败返回 None（调用方按「未知」处理，不置灰）。
         """
@@ -623,7 +623,7 @@ class LCUConnector:
 
     def is_in_live_game(self):
         """
-        海克斯 OCR / 自动识别硬门禁。
+        OCR / 自动识别硬门禁。
 
         仅当同时满足时返回 True:
           1. LCU gameflow phase == "InProgress"
