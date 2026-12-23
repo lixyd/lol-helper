@@ -53,16 +53,30 @@ jobs:
           Compress-Archive -Path $aramHelper -DestinationPath mia-lol-windows.zip
           Get-Item mia-lol-windows.zip | Format-List FullName, Length, LastWriteTime
 
+      - name: Build Inno Setup installer
+        shell: pwsh
+        run: |
+          choco install innosetup --no-progress -y
+          $buildDir = Get-ChildItem -Path dist -Directory -Filter "build_*" |
+            Sort-Object LastWriteTime -Descending | Select-Object -First 1
+          $src = Join-Path $buildDir.FullName "MiaLOL"
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" "/DSourceDir=$src" installer\mia-lol.iss
+          Get-Item dist-installer\MiaLOL-Setup.exe | Format-List FullName, Length
+
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: mia-lol-windows
-          path: mia-lol-windows.zip
+          path: |
+            mia-lol-windows.zip
+            dist-installer/MiaLOL-Setup.exe
           retention-days: 14
 
       - name: Create / update GitHub Release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: mia-lol-windows.zip
+          files: |
+            mia-lol-windows.zip
+            dist-installer/MiaLOL-Setup.exe
           generate_release_notes: true
