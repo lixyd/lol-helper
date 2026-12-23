@@ -46,7 +46,7 @@ TPM_RIGHTBUTTON, TPM_RETURNCMD, TPM_NONOTIFY = 0x0002, 0x0100, 0x0080
 ID_SHOW, ID_QUIT = 1001, 1002
 
 RUN_KEY = r"Software\Microsoft\Windows\CurrentVersion\Run"
-APP_REG_NAME = "xiaobaiHelper"
+APP_REG_NAME = "MiaLOL"
 
 
 class NOTIFYICONDATAW(ctypes.Structure):
@@ -142,7 +142,7 @@ def set_autostart(enabled, target=None, key=RUN_KEY, name=APP_REG_NAME):
 class TrayIcon:
     """托盘图标：左键显示主界面，右键菜单（显示 / 退出）。"""
 
-    def __init__(self, on_show=None, on_quit=None, tooltip="xiaobai助手",
+    def __init__(self, on_show=None, on_quit=None, tooltip="米娅lol",
                  icon_path=None):
         self.on_show = on_show
         self.on_quit = on_quit

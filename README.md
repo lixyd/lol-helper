@@ -1,18 +1,18 @@
-# xiaobai助手
+# 米娅lol
 
 League of Legends ARAM assistant for Windows and macOS. Source for both is in this repo.
 
 It accepts the queue, starts matchmaking, reconnects, returns to the lobby, claims rewards, and swaps champions on the bench. It only calls the official local LCU API. It does not inject, read memory, simulate input, or use OCR.
 
-Current builds: Windows [v2.1.0](https://gitee.com/leexkun/lol-helper/releases/tag/v2.1.0) and macOS [v0.8.0](https://gitee.com/leexkun/lol-helper/releases/tag/v2.1.0). Both installers are in the Gitee release: `xiaobai-helper-windows.zip` and `xiaobai-helper-mac.zip`. The Mac app is ad-hoc signed, not notarized: right-click, then Open, the first time. Apple Silicon only.
+Current builds: Windows [v2.1.0](https://gitee.com/leexkun/lol-helper/releases/tag/v2.1.0) and macOS [v0.8.0](https://gitee.com/leexkun/lol-helper/releases/tag/v2.1.0). Both installers are in the Gitee release: `mia-lol-windows.zip` and `mia-lol-mac.zip`. The Mac app is ad-hoc signed, not notarized: right-click, then Open, the first time. Apple Silicon only.
 
-Site: <https://xiaobainsj.ccwu.cc/xiaobai-helper/>
+Site: <https://cavemanai.cn/lol/>
 
 ## 中文
 
 英雄联盟极地大乱斗 / 海克斯大乱斗的本地助手。Windows 和 macOS 的源码都在这个仓库。
 
-官网：<https://xiaobainsj.ccwu.cc/xiaobai-helper/>
+官网：<https://cavemanai.cn/lol/>
 
 ![Windows 主界面与 macOS 窗口](docs/cover.png)
 
@@ -25,7 +25,7 @@ Windows 这张图是较早的窗口。顶栏上的「海克斯图鉴」已经从
 | | Windows | macOS |
 |---|---|---|
 | 源码 | 仓库根目录，Python | [`macos/`](macos/) ，Swift |
-| 安装包 | [Gitee 发行版](https://gitee.com/leexkun/lol-helper/releases/tag/v2.1.0) 的 `xiaobai-helper-windows.zip`，解压后管理员运行 `ARAMHelper.exe`。当前是 v2.1.0 | [Gitee v2.1.0](https://gitee.com/leexkun/lol-helper/releases/tag/v2.1.0) 的 `xiaobai-helper-mac.zip`。当前是 v0.8.0。仅 Apple Silicon，未公证，首次右键 → 打开 |
+| 安装包 | [Gitee 发行版](https://gitee.com/leexkun/lol-helper/releases/tag/v2.1.0) 的 `mia-lol-windows.zip`，解压后管理员运行 `MiaLOL.exe`。当前是 v2.1.0 | [Gitee v2.1.0](https://gitee.com/leexkun/lol-helper/releases/tag/v2.1.0) 的 `mia-lol-mac.zip`。当前是 v0.8.0。仅 Apple Silicon，未公证，首次右键 → 打开 |
 | 只这一边有的 | 对局中自动隐藏并吸附客户端右上角、托盘、开机自启、WeGame 一键启动 | 一键启动游戏、窗口贴在客户端右侧。不需要辅助功能权限 |
 
 macOS v0.8.0 安装包已包含自动领取，以及对局开始隐藏、结束弹出。
@@ -41,7 +41,7 @@ python -m venv .venv & .venv\Scripts\activate & pip install -r requirements.txt
 python ctk_launcher.py
 ```
 
-本机打包：`python build.py`，产物在 `dist\build_*\ARAMHelper\`。不要在 Linux 上交叉打 exe。
+本机打包：`python build.py`，产物在 `dist\build_*\MiaLOL\`。不要在 Linux 上交叉打 exe。
 
 macOS 13+，需要 Xcode Command Line Tools：
 
@@ -51,7 +51,7 @@ cd lol-helper/macos
 ./build.sh
 ```
 
-脚本会编出 `macos/build/xiaobai助手.app`，并复制一份到桌面。
+脚本会编出 `macos/build/米娅lol.app`，并复制一份到桌面。
 
 ## 备战席
 

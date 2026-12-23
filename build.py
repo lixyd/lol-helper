@@ -1,7 +1,7 @@
 """
-xiaobai助手 - Windows 一键打包脚本（须在 Windows 上运行）
+米娅lol - Windows 一键打包脚本（须在 Windows 上运行）
 运行: python build.py
-输出: dist/ARAMHelper/
+输出: dist/MiaLOL/
 """
 import subprocess
 import shutil
@@ -11,7 +11,7 @@ import time
 import glob
 
 
-APP_NAME = "ARAMHelper"
+APP_NAME = "MiaLOL"
 ENTRY_POINT = "ctk_launcher.py"   # CTk 新版 UI（逻辑层仍复用 gui_launcher）
 ICON_PATH = os.path.join("assets", "icon.ico")
 DIST_DIR = os.path.join("dist", APP_NAME)

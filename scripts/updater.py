@@ -27,7 +27,7 @@ except ImportError:
     from config import DATA_DIR, CHAMPION_ID_FILE, PINYIN_FILE
 
 # GitHub 仓库地址 (用于在线下载)
-GITHUB_RAW_BASE = "https://raw.githubusercontent.com/lixyd/xiaobai-helper/main"
+GITHUB_RAW_BASE = "https://raw.githubusercontent.com/lixyd/lol-helper/main"
 
 
 # ================= 1. 官方英雄数据同步 =================

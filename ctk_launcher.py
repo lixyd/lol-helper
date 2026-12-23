@@ -1,5 +1,5 @@
 """
-xiaobai助手 · 极简版 — 匹配自动化 + 备战席抢英雄 + 自动领取奖励 + WeGame 启动
+米娅lol · 极简版 — 匹配自动化 + 备战席抢英雄 + 自动领取奖励 + WeGame 启动
 
 布局（严格按手绘稿，自上而下）：
   ┌ 顶栏 ── 品牌 / 连接状态
@@ -474,7 +474,7 @@ PHASE_LABEL = {
 class CTkLauncherApp:
     def __init__(self):
         self.root = ctk.CTk()
-        self.root.title("xiaobai助手 · 极简版")
+        self.root.title("米娅lol · 极简版")
         self._fit_window_to_screen()
         self.root.configure(fg_color=Design.BG)
         self.root.protocol("WM_DELETE_WINDOW", self._on_close)
@@ -587,9 +587,9 @@ class CTkLauncherApp:
 
         left = ctk.CTkFrame(bar, fg_color="transparent")
         left.pack(side=tk.LEFT, padx=(Design.S_XL, 0), pady=Design.S_MD)
-        ctk.CTkLabel(left, text="xiaobai", font=Design.font('brand'),
+        ctk.CTkLabel(left, text="米娅lol", font=Design.font('brand'),
                      text_color=Design.ACCENT).pack(side=tk.LEFT)
-        ctk.CTkLabel(left, text="助手", font=Design.font('bodyb'),
+        ctk.CTkLabel(left, text="", font=Design.font('bodyb'),
                      text_color=Design.TEXT).pack(side=tk.LEFT, padx=(6, 0), pady=(4, 0))
         ctk.CTkLabel(left, text="· 极地大乱斗 / 海克斯大乱斗",
                      font=Design.font('small'),
@@ -1329,7 +1329,7 @@ class CTkLauncherApp:
             return True
         try:
             t = tray_mod.TrayIcon(
-                tooltip="xiaobai助手",
+                tooltip="米娅lol",
                 icon_path=os.path.join(BASE_DIR, "assets", "icon.ico"))
             if t.start():
                 self.tray = t

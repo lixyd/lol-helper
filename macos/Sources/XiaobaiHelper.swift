@@ -1,4 +1,4 @@
-// xiaobai助手 · Mac 极简版 v0.8.0
+// 米娅lol · Mac 极简版 v0.8.0
 // 匹配自动化：自动接受对局 / 自动开始匹配 / 自动重连 / 自动回到房间 / 备战席抢英雄
 // 自动领取：奖励（lol-rewards）/ 任务（lol-missions）/ 事件中心（lol-event-hub）
 // 游戏开始自动隐藏窗口，结束自动弹出（默认开启）
@@ -250,10 +250,10 @@ final class Engine: ObservableObject {
         log(msg)
     }
 
-    // 设置持久化（~/Library/Application Support/xiaobai助手/settings.json）
+    // 设置持久化（~/Library/Application Support/米娅lol/settings.json）
     private let settingsURL: URL = {
         let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("xiaobai助手", isDirectory: true)
+            .appendingPathComponent("米娅lol", isDirectory: true)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         return dir.appendingPathComponent("settings.json")
     }()
@@ -776,7 +776,7 @@ struct ContentView: View {
 
     private var header: some View {
         HStack(spacing: 8) {
-            Text("xiaobai助手")
+            Text("米娅lol")
                 .font(.system(size: 13, weight: .semibold))
                 .foregroundColor(ink)
             Spacer()
@@ -987,7 +987,7 @@ struct ContentView: View {
 @main
 struct XiaobaiHelperApp: App {
     var body: some Scene {
-        WindowGroup("xiaobai助手") {
+        WindowGroup("米娅lol") {
             ContentView().environmentObject(Engine())
         }
         .windowResizability(.contentSize)
@@ -1002,7 +1002,7 @@ struct DonateSheet: View {
 
     var body: some View {
         VStack(spacing: 10) {
-            Text("感谢支持 xiaobai助手")
+            Text("感谢支持 米娅lol")
                 .font(.system(size: 13, weight: .semibold))
                 .foregroundColor(ink)
             Group {

@@ -35,7 +35,7 @@ jobs:
         shell: pwsh
         run: python build.py
 
-      - name: Zip ARAMHelper folder
+      - name: Zip MiaLOL folder
         shell: pwsh
         run: |
           $buildDir = Get-ChildItem -Path dist -Directory -Filter "build_*" |
@@ -44,25 +44,25 @@ jobs:
           if (-not $buildDir) {
             throw "No dist/build_* directory found"
           }
-          $aramHelper = Join-Path $buildDir.FullName "ARAMHelper"
+          $aramHelper = Join-Path $buildDir.FullName "MiaLOL"
           if (-not (Test-Path $aramHelper)) {
-            throw "ARAMHelper folder not found under $($buildDir.FullName)"
+            throw "MiaLOL folder not found under $($buildDir.FullName)"
           }
           Write-Host "Zipping: $aramHelper"
-          if (Test-Path xiaobai-helper-windows.zip) { Remove-Item xiaobai-helper-windows.zip -Force }
-          Compress-Archive -Path $aramHelper -DestinationPath xiaobai-helper-windows.zip
-          Get-Item xiaobai-helper-windows.zip | Format-List FullName, Length, LastWriteTime
+          if (Test-Path mia-lol-windows.zip) { Remove-Item mia-lol-windows.zip -Force }
+          Compress-Archive -Path $aramHelper -DestinationPath mia-lol-windows.zip
+          Get-Item mia-lol-windows.zip | Format-List FullName, Length, LastWriteTime
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: xiaobai-helper-windows
-          path: xiaobai-helper-windows.zip
+          name: mia-lol-windows
+          path: mia-lol-windows.zip
           retention-days: 14
 
       - name: Create / update GitHub Release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: xiaobai-helper-windows.zip
+          files: mia-lol-windows.zip
           generate_release_notes: true
